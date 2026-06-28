@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+/* Class-based dark mode only — NOT prefers-color-scheme */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    /* MD3 — Light palette */
+    --md-primary: #0B57D0;
+    --md-on-primary: #FFFFFF;
+    --md-primary-container: #D3E3FD;
+    --md-on-primary-container: #041E49;
+    --md-secondary-container: #E8F0FE;
+    --md-on-secondary-container: #1A73E8;
+    --md-surface: #FFFFFF;
+    --md-on-surface: #1A1A1A;
+    --md-on-surface-variant: #444746;
+    --md-surface-container: #F8F9FA;
+    --md-surface-container-low: #F1F3F4;
+    --md-surface-container-high: #E8EAED;
+    --md-outline: #C4C7C5;
+    --md-outline-variant: #8E918F;
+
+    /* Semantic text (light) */
+    --text-primary: #1A1A1A;
+    --text-secondary: #3C4043;
+    --text-muted: #5F6368;
+    --text-faint: #80868B;
+    --text-inverse: #FFFFFF;
+
+    /* Semantic surfaces (light) */
+    --card-bg: #FFFFFF;
+    --card-bg-muted: #F1F3F4;
+    --card-border: #DADCE0;
+    --overlay-bg: rgba(255, 255, 255, 0.92);
+
+    /* Accents */
+    --accent-success: #137333;
+    --accent-warning: #B06000;
+    --accent-danger: #C5221F;
+    --accent-info: #0B57D0;
+
+    background-color: var(--md-surface);
+    color: var(--text-primary);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  }
+
+  .dark {
+    /* MD3 — Dark palette */
+    --md-primary: #A8C7FA;
+    --md-on-primary: #041E49;
+    --md-primary-container: #0842A0;
+    --md-on-primary-container: #D3E3FD;
+    --md-secondary-container: #1F1F1F;
+    --md-on-secondary-container: #A8C7FA;
+    --md-surface: #121212;
+    --md-on-surface: #E3E3E3;
+    --md-on-surface-variant: #C4C7C5;
+    --md-surface-container: #1E1E1E;
+    --md-surface-container-low: #151515;
+    --md-surface-container-high: #2D2D2D;
+    --md-outline: #3E4249;
+    --md-outline-variant: #444746;
+
+    /* Semantic text (dark) */
+    --text-primary: #E8EAED;
+    --text-secondary: #C4C7C5;
+    --text-muted: #9AA0A6;
+    --text-faint: #80868B;
+    --text-inverse: #1A1A1A;
+
+    /* Semantic surfaces (dark) */
+    --card-bg: #1E1E1E;
+    --card-bg-muted: #2D2D2D;
+    --card-border: #3C4043;
+    --overlay-bg: rgba(18, 18, 18, 0.92);
+
+    /* Accents */
+    --accent-success: #81C995;
+    --accent-warning: #FDD663;
+    --accent-danger: #F28B82;
+    --accent-info: #A8C7FA;
+
+    background-color: var(--md-surface);
+    color: var(--text-primary);
+  }
+}
+
+@layer utilities {
+  .text-app-primary { color: var(--text-primary); }
+  .text-app-secondary { color: var(--text-secondary); }
+  .text-app-muted { color: var(--text-muted); }
+  .text-app-faint { color: var(--text-faint); }
+  .bg-app-card { background-color: var(--card-bg); }
+  .bg-app-card-muted { background-color: var(--card-bg-muted); }
+  .border-app { border-color: var(--card-border); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.animate-spin-slow {
+  animation: spin 12s linear infinite;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

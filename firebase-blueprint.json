@@ -1,0 +1,92 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "isOnboarded": { "type": "boolean" },
+        "dailyWorkHours": { "type": "number" },
+        "preferredWorkPeriod": { "type": "string", "enum": ["Morning", "Afternoon", "Evening"] },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["uid", "name", "email", "isOnboarded", "dailyWorkHours", "preferredWorkPeriod", "createdAt"]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "Task item to be scheduled",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "deadline": { "type": "string" },
+        "durationHours": { "type": "number" },
+        "completedHours": { "type": "number" },
+        "priority": { "type": "string", "enum": ["High", "Medium", "Low"] },
+        "status": { "type": "string", "enum": ["Pending", "In Progress", "Completed", "Overdue"] },
+        "isAiScheduled": { "type": "boolean" },
+        "scheduledTime": { "type": "string" },
+        "tags": { "type": "array" },
+        "createdAt": { "type": "string" },
+        "userId": { "type": "string" }
+      },
+      "required": ["id", "title", "description", "deadline", "durationHours", "completedHours", "priority", "status", "isAiScheduled", "tags", "createdAt", "userId"]
+    },
+    "WorkSession": {
+      "title": "WorkSession",
+      "description": "Scheduled work session for a task",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "taskId": { "type": "string" },
+        "taskTitle": { "type": "string" },
+        "userId": { "type": "string" },
+        "date": { "type": "string" },
+        "scheduledTime": { "type": "string" },
+        "plannedHours": { "type": "number" },
+        "completedHours": { "type": "number" },
+        "status": { "type": "string", "enum": ["Scheduled", "Completed", "Partial"] },
+        "priority": { "type": "string", "enum": ["High", "Medium", "Low"] },
+        "sessionIndex": { "type": "number" }
+      },
+      "required": ["id", "taskId", "taskTitle", "userId", "date", "scheduledTime", "plannedHours", "completedHours", "status", "priority", "sessionIndex"]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "User planning or system activity log",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "action": { "type": "string" },
+        "details": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "type": { "type": "string", "enum": ["Task", "System", "AI", "Auth"] },
+        "userId": { "type": "string" }
+      },
+      "required": ["id", "action", "details", "timestamp", "type", "userId"]
+    }
+  },
+  "firestore": {
+    "users/{uid}": {
+      "schema": "UserProfile",
+      "description": "Collection of user profiles"
+    },
+    "tasks/{taskId}": {
+      "schema": "Task",
+      "description": "Collection of planpilot tasks"
+    },
+    "sessions/{sessionId}": {
+      "schema": "WorkSession",
+      "description": "Collection of work sessions"
+    },
+    "planLogs/{logId}": {
+      "schema": "ActivityLog",
+      "description": "Collection of user activity/planning logs"
+    }
+  }
+}
